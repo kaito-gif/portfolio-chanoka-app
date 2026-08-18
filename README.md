@@ -10,6 +10,18 @@ Shopifyの拡張機能だけで実現します。架空の日本茶ブランド�
 このリポジトリはポートフォリオとして公開しているものであり、クライアント案件の成果物ではありません。
 掲載しているブランド・商品・人物名はすべて架空のものです。
 
+## 関連する作品
+
+架空の日本茶ブランド「chanoka」を題材に、Shopify まわりの3領域を一人で実装した連作の1つです。
+
+| 作品 | 領域 |
+|---|---|
+| [chanoka デモストア](https://github.com/kaito-gif/shopify-theme-demo-chanoka) | Shopify テーマ実装（Dawn ベース） |
+| **chanoka のし・ギフト対応アプリ**（このリポジトリ） | Shopify カスタムアプリ（extension-only） |
+| [chanoka ワークショップ予約管理](https://github.com/kaito-gif/portfolio-booking-app) | Laravel / Filament バックエンド |
+
+3作品まとめての解説: [Shopify テーマ構築・カスタマイズ](https://impartial-astronaut-89c.notion.site/Shopify-3b032860c0bd81369c52f1fc7e587f78)
+
 ## デモ
 
 本アプリの成果は Admin 画面・チェックアウト・注文ステータスページの中にしか現れず、
@@ -41,6 +53,18 @@ Shopifyがホストする拡張機能だけで構成しています。月額の�
 
 表書きの選択肢はMetaobjectで持ち、コードにハードコードしていません
 （マーチャントが管理画面から増減できます）。
+
+### 実装判断で捨てたもの
+
+- **Cart Transform の expand を廃止し、独立カート行方式へ切り替えた。** 実機で
+  expand展開行だけカート上のプロパティ表示が固着する不具合を発見し、テーマ/アプリ/
+  キャッシュを除外する切り分けの末に回避策なしと判断。expandが構造的に保証していた
+  「孤児行が出ない」性質は毎回ゼロから再計算する処理で代替（詳細: `docs/design/02-basic-design.md`）
+- **Thank youページ（Checkout UI Extension）を諦め、Customer Account UI Extension へ乗り換えた。**
+  Thank youページのOrder APIはline item propertiesを公開せず、Checkout拡張はAdmin GraphQLにも
+  触れない。注文ステータスページなら属性がそのまま読める（詳細: `docs/requirements.md`）
+- **`read_orders` スコープの承認だけでは受注が読めない「保護対象顧客データ」の壁。**
+  Dev Dashboardからの正規OAuthインストールで突破した（詳細: `docs/context.md`）
 
 ## 拡張機能構成
 
