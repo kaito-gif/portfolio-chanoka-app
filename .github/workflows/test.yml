@@ -13,8 +13,8 @@ jobs:
     # 念のためglibcイメージを使う方針は維持する)。
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           # npm workspaces構成のため、extensions/noshi-wrap-free配下でnpm ciを
           # 実行してもリポジトリルートのpackage.json(依存: @shopify/cli@4.6.1、
